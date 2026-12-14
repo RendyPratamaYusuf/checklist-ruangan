@@ -1,0 +1,239 @@
+/* ==========================================================
+   effects.css — hover & transisi modern
+   Dimuat SETELAH components.css, SEBELUM print.css.
+   Hover hanya aktif di perangkat yang benar-benar punya mouse,
+   jadi di HP tidak ada efek "nyangkut" setelah disentuh.
+   ========================================================== */
+
+:root {
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ring: 0 0 0 3px rgba(31, 111, 235, .22);
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  --shadow-md: 0 8px 18px -6px rgba(16, 24, 40, .22), 0 2px 6px -2px rgba(16, 24, 40, .10);
+}
+
+/* ---------- Transisi dasar ---------- */
+.btn,
+.role,
+.seg label,
+.chips li,
+.chips button,
+.item,
+input,
+select,
+textarea {
+  transition:
+    transform .18s var(--ease),
+    box-shadow .18s var(--ease),
+    background-color .18s var(--ease),
+    border-color .18s var(--ease),
+    color .18s var(--ease),
+    opacity .18s var(--ease);
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+/* kilau halus yang menyapu tombol utama saat di-hover */
+.btn.primary {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0));
+}
+
+.btn.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .38) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform .7s var(--ease);
+  pointer-events: none;
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(.97);
+  box-shadow: var(--shadow-sm);
+}
+
+.role:active {
+  transform: scale(.96);
+}
+
+/* ---------- Fokus keyboard (aksesibilitas) ---------- */
+.btn:focus-visible,
+.role:focus-visible,
+.chips button:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+.grid-table .c-ket textarea:focus {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.seg label:has(input:focus-visible) {
+  box-shadow: var(--ring);
+  border-color: var(--accent);
+}
+
+/* ---------- Pilihan Bersih / Kotor: animasi saat dipilih ---------- */
+@keyframes pop {
+  0%   { transform: scale(.94); }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.seg label.on-ok,
+.seg label.on-bad {
+  animation: pop .28s var(--ease);
+}
+
+/* ---------- Kotak login: muncul dengan halus ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.login-box {
+  animation: rise .24s var(--ease);
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, .35);
+}
+
+/* ---------- Efek hover (hanya perangkat dengan mouse) ---------- */
+@media (hover: hover) and (pointer: fine) {
+
+  /* Tombol */
+  .btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn:not(.primary):not(.danger):not(:disabled):hover {
+    background-color: #f4f8ff;
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn.primary:not(:disabled):hover {
+    background-color: #2f7cf0;
+    border-color: #2f7cf0;
+  }
+
+  .btn.primary:not(:disabled):hover::after {
+    transform: translateX(130%);
+  }
+
+  .btn.danger:not(:disabled):hover {
+    background-color: var(--bad);
+    color: #fff;
+  }
+
+  /* Tab Sisi OB / Sisi Supervisor */
+  .role:not(.active):hover {
+    background: rgba(255, 255, 255, .28);
+    transform: translateY(-1px);
+  }
+
+  /* Kolom isian */
+  input:hover:not(:disabled):not(:focus),
+  select:hover:not(:focus),
+  textarea:hover:not(:focus) {
+    border-color: #8a96a3;
+  }
+
+  /* Baris item checklist OB */
+  .item:hover {
+    border-color: #b9c7d8;
+    background-color: #fbfcfe;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* o Bersih / x Kotor */
+  .seg label[data-v="1"]:not(.on-ok):hover {
+    background-color: #f0faf3;
+    border-color: var(--ok);
+    color: var(--ok);
+    transform: translateY(-1px);
+  }
+
+  .seg label[data-v="2"]:not(.on-bad):hover {
+    background-color: #fff3f2;
+    border-color: var(--bad);
+    color: var(--bad);
+    transform: translateY(-1px);
+  }
+
+  /* Chip nama petugas */
+  .chips li:hover {
+    background-color: #e3e9f0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chips button:hover {
+    background-color: #c3ccd5;
+    transform: scale(1.12);
+  }
+
+  .chips button.pin:hover {
+    background-color: #b7d1fa;
+  }
+
+  .chips button:not(.pin):hover {
+    background-color: var(--bad);
+    color: #fff;
+  }
+
+  /* Tabel: sel yang bisa diklik oleh supervisor */
+  .grid-table td.edit {
+    transition: background-color .15s var(--ease), box-shadow .15s var(--ease);
+  }
+
+  .grid-table td.edit:hover {
+    outline: none;
+    background-color: #e8f0fe;
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  .grid-table td.edit.ok:hover {
+    background-color: #e3f5e8;
+    box-shadow: inset 0 0 0 2px var(--ok);
+  }
+
+  .grid-table td.edit.bad:hover {
+    background-color: #fdeaea;
+    box-shadow: inset 0 0 0 2px var(--bad);
+  }
+
+  /* Sorot nama parameter pada baris yang sedang di-hover */
+  .grid-table tr:hover > td.c-par {
+    background-color: #eef4ff;
+  }
+}
+
+/* ---------- Hormati pengaturan "kurangi gerakan" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+
+  .btn:hover,
+  .role:hover,
+  .seg label:hover,
+  .chips button:hover {
+    transform: none !important;
+  }
+}
