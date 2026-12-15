@@ -1,4 +1,3 @@
-
 // =====================================================================
 //  ISI BAGIAN INI SETELAH KONFIRMASI DENGAN CLIENT
 // =====================================================================
@@ -8,14 +7,11 @@
 //  database-nya masih dipakai bersama website checklist toilet.
 //
 export const PARAMS = [
-  'Parameter 1 (isi di js/constants.js)',
-  'Parameter 2 (isi di js/constants.js)',
-  'Parameter 3 (isi di js/constants.js)',
-  'Parameter 4 (isi di js/constants.js)',
-  'Parameter 5 (isi di js/constants.js)',
-  'Parameter 6 (isi di js/constants.js)',
-  'Parameter 7 (isi di js/constants.js)',
-  'Parameter 8 (isi di js/constants.js)'
+  'Menyapu Lantai',
+  'Mengepel Lantai',
+  'Membuang Sampah',
+  'Membersihkan Debu',
+  'Membersihkan Peralatan Makan Dan Minum',
 ];
 
 export const MONTHS = [
@@ -24,17 +20,54 @@ export const MONTHS = [
   'September', 'Oktober', 'November', 'Desember'
 ];
 
-//  LOKASI = daftar ruangan di dropdown.
-//    v = kode unik (huruf kecil, tanpa spasi). Jangan diubah setelah ada data,
-//        karena dipakai sebagai kunci di database.
-//    t = nama ruangan yang tampil di dropdown dan di lembar formulir
-//    g = nama kelompok/gedung (judul grup di dropdown)
-//    p = pemegang/penanggung jawab ruangan (boleh dikosongkan)
-export const LOKASI = [
-  { v: 'ruang-01', t: 'Ruangan 1 (ganti nama)', g: 'Gedung A (ganti nama)', p: '' },
-  { v: 'ruang-02', t: 'Ruangan 2 (ganti nama)', g: 'Gedung A (ganti nama)', p: '' },
-  { v: 'ruang-03', t: 'Ruangan 3 (ganti nama)', g: 'Gedung B (ganti nama)', p: '' }
+//  NAMA_RUANGAN = daftar ruangan di dropdown. CUKUP ISI NAMANYA SAJA.
+//  Satu nama per baris, diapit tanda kutip dan diakhiri koma.
+//  Kode ruangan untuk database dibuat otomatis dari nama
+//  (mis. "Ruang Rapat Utama" -> "ruang-rapat-utama").
+//
+//  PENTING: kalau nama ruangan diganti SETELAH ada data tersimpan, data lama
+//  tidak akan muncul di nama baru. Ganti nama hanya sebelum dipakai.
+export const NAMA_RUANGAN = [
+  'R. Kapoksi P.E',
+  'R. Program',
+  'R. Kapoksi KSPH',
+  'R. Staf KSPH',
+  'R. Katimker LPK',
+  'R. Kepala Pusat',
+  'R. Katimker Evaluasi',
+  'R. Kabag Tata Usaha',
+  'R. SDM dan Rumah Tangga',
+  'R. Keuangan',
+  'R. Perpustakaan',
+  'R. Katimker PH',
+  'R. Staf IT'
 ];
+
+function buatKode(nama) {
+  return nama
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'ruangan';
+}
+
+const kodeTerpakai = {};
+
+// Bentuk lengkap yang dipakai bagian lain aplikasi: v = kode, t = nama.
+// g (gedung/kelompok) dan p (pemegang) dikosongkan: semua petugas bisa mengisi semua ruangan.
+export const LOKASI = NAMA_RUANGAN.map(function (nama) {
+  let kode = buatKode(nama);
+  let n = 1;
+
+  while (kodeTerpakai[kode]) {
+    n++;
+    kode = buatKode(nama) + '-' + n;
+  }
+
+  kodeTerpakai[kode] = true;
+
+  return { v: kode, t: nama, g: '', p: '' };
+});
 
 export const LOK = {};
 
