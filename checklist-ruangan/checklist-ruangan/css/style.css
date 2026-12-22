@@ -210,3 +210,7 @@ textarea:focus {
     justify-content: center;
   }
 }
+
+@media print {
+  #nl-badge-frame { display: none !important; }
+}
